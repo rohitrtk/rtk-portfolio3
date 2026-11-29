@@ -14,7 +14,12 @@ import { useIsMobile } from '@/hooks/use-is-mobile';
 const linkedInProfileUrl = 'https://www.linkedin.com/in/rohit-kisto/';
 const githubProfileUrl = 'https://github.com/rohitrtk';
 
-const items = [
+type NavItem = {
+  id: string;
+  text: string;
+};
+
+const items: NavItem[] = [
   { id: 'projects', text: 'Projects' },
   { id: 'contact', text: 'Contact' },
 ];
@@ -65,7 +70,7 @@ const SocialLinks = () => (
 
 const Navigation = () => {
   const [open, setOpen] = useState<boolean>(false);
-  const menuRef = useRef<HTMLDivElement | null>(null);
+  const menuRef = useRef<HTMLElement | null>(null);
 
   const isMobile = useIsMobile();
 
@@ -95,7 +100,7 @@ const Navigation = () => {
           variant="ghost"
           className="justify-start hover:bg-transparent hover:text-primary"
         >
-          <Link to={`/#${id}`} onClick={() => setOpen(false)}>
+          <Link to={`/#${id}`} onClick={() => void setOpen(false)}>
             {text}
           </Link>
         </Button>
@@ -105,7 +110,10 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm">
+      <nav
+        ref={menuRef}
+        className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm"
+      >
         <div className="max-w-6xl mx-auto px-6 py-4 hidden md:flex items-center justify-between">
           <Logo />
 
@@ -129,7 +137,6 @@ const Navigation = () => {
 
         <div
           className={`md:hidden flex items-center justify-between px-6 py-4 gap-2 transition-colors duration-300 ${open ? 'bg-background/95 backdrop-blur-md' : 'bg-inherit'}`}
-          ref={menuRef}
         >
           <Logo />
 
@@ -152,11 +159,13 @@ const Navigation = () => {
           </div>
         </div>
         {isMobile ? (
-          open && (
-            <div className="border-t bg-background lg:hidden">
-              {menuContent}
-            </div>
-          )
+          <>
+            {open && (
+              <div className="border-t bg-background lg:hidden">
+                {menuContent}
+              </div>
+            )}
+          </>
         ) : (
           <AnimatePresence initial={false}>
             {open && (
