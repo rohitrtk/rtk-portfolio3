@@ -7,8 +7,6 @@ const Footer = () => {
             <p>
               © {new Date().getFullYear()} Rohit Kisto. All rights reserved.
             </p>
-
-            <p>Built with React, TypeScript, Tailwind CSS, and Shadcn.</p>
           </div>
         </div>
       </div>

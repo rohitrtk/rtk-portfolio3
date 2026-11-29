@@ -13,7 +13,7 @@ const Section = ({ children, id, ref }: Props) => {
       id={id}
       ref={ref}
       className={cn(
-        'relative flex min-h-[calc(100svh-4.25rem)] flex-col',
+        'relative flex min-h-[calc(100svh-4.25rem)] scroll-mt-20 flex-col',
         'items-center justify-center-safe',
         'overflow-x-clip px-6 py-8 sm:py-12',
       )}
