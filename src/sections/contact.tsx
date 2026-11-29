@@ -20,6 +20,7 @@ const initialFormData = {
   name: '',
   email: '',
   message: '',
+  website: '',
 };
 
 const MAX_MESSAGE_LENGTH = 500;
@@ -39,6 +40,12 @@ const Contact = () => {
         },
         body: JSON.stringify(data),
       });
+
+      if (response.status === 429) {
+        throw new Error(
+          'Too many attempts. Please wait a minute before trying again.',
+        );
+      }
 
       const result = (await response.json()) as {
         success?: boolean;
@@ -149,6 +156,19 @@ const Contact = () => {
               </FieldDescription>
             </Field>
           </FieldGroup>
+
+          <div hidden aria-hidden="true">
+            <label htmlFor="contact-website">Leave this field empty</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              autoComplete="off"
+              tabIndex={-1}
+              value={formData.website}
+              onChange={handleChange}
+            />
+          </div>
 
           <Button
             size="responsive"
