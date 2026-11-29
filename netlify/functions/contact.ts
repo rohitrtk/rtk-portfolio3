@@ -1,5 +1,15 @@
-import { Handler } from '@netlify/functions';
+import type { Config, Handler } from '@netlify/functions';
 import { Resend } from 'resend';
+
+export const config: Config = {
+  path: '/.netlify/functions/contact',
+  rateLimit: {
+    action: 'rate_limit',
+    aggregateBy: ['ip', 'domain'],
+    windowLimit: 5,
+    windowSize: 60,
+  },
+};
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -12,6 +22,7 @@ type ContactFormData = {
   name?: unknown;
   email?: unknown;
   message?: unknown;
+  website?: unknown;
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -74,6 +85,18 @@ export const handler: Handler = async (event) => {
     return jsonResponse(400, {
       success: false,
       message: 'Invalid request body.',
+    });
+  }
+
+  // Check honeypot
+  if (
+    data.website !== undefined &&
+    (typeof data.website !== 'string' || data.website !== '')
+  ) {
+    // Acknowledge the submission without sending an email
+    return jsonResponse(200, {
+      success: true,
+      message: 'Message sent successfully.',
     });
   }
 
