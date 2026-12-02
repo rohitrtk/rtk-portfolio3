@@ -11,6 +11,17 @@
     functions = "netlify/functions"
 
 [[redirects]]
-    from = "/*"
+    from = "/projects/:slug"
     to = "/index.html"
     status = 200
+
+[[redirects]]
+    from = "/*"
+    to = "/index.html"
+    status = 404
+
+    [redirects.rate_limit]
+        action = "rate_limit"
+        aggregate_by = ["ip", "domain"]
+        window_limit = 120
+        window_size = 60
