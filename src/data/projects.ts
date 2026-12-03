@@ -10,6 +10,8 @@ export const projects = [
     link: 'https://github.com/rohitrtk/maple-room',
     coverImage: {
       src: '/projects/maple-room/maple-room-cover.webp',
+      srcSet:
+        '/projects/maple-room/maple-room-cover-480.webp 480w, /projects/maple-room/maple-room-cover-800.webp 800w, /projects/maple-room/maple-room-cover-1200.webp 1200w, /projects/maple-room/maple-room-cover.webp 1584w',
       alt: 'MapleRoom TFSA planner dashboard displayed in a desktop app window',
       position: 'top',
     },
@@ -79,6 +81,8 @@ export const projects = [
     link: 'https://github.com/rohitrtk/opening-bell',
     coverImage: {
       src: '/projects/opening-bell/opening-bell-cover.webp',
+      srcSet:
+        '/projects/opening-bell/opening-bell-cover-480.webp 480w, /projects/opening-bell/opening-bell-cover-800.webp 800w, /projects/opening-bell/opening-bell-cover-1200.webp 1200w, /projects/opening-bell/opening-bell-cover.webp 1584w',
       alt: 'Opening Bell market research dashboard displayed on an ultrawide monitor at dawn',
       position: 'top',
     },
@@ -125,6 +129,8 @@ export const projects = [
     liveLink: 'https://asset-comparison-tool.streamlit.app/',
     coverImage: {
       src: '/projects/asset-comparison-tool/asset-comparison-tool-cover.webp',
+      srcSet:
+        '/projects/asset-comparison-tool/asset-comparison-tool-cover-480.webp 480w, /projects/asset-comparison-tool/asset-comparison-tool-cover-800.webp 800w, /projects/asset-comparison-tool/asset-comparison-tool-cover-1200.webp 1200w, /projects/asset-comparison-tool/asset-comparison-tool-cover.webp 1584w',
       alt: 'Asset Comparison Tool dashboard presented as a layered financial analysis workspace',
       position: 'top',
     },
@@ -164,6 +170,8 @@ export const projects = [
     link: 'https://github.com/rohitrtk/fi-learn',
     coverImage: {
       src: '/projects/fi-learn/fi-learn-cover.webp',
+      srcSet:
+        '/projects/fi-learn/fi-learn-cover-480.webp 480w, /projects/fi-learn/fi-learn-cover-800.webp 800w, /projects/fi-learn/fi-learn-cover-1200.webp 1200w, /projects/fi-learn/fi-learn-cover.webp 1584w',
       alt: 'FiLearn finance learning platform displayed on a tablet',
       position: 'top',
     },
@@ -217,6 +225,8 @@ export const projects = [
     link: 'https://github.com/rohitrtk/kisto-coin',
     coverImage: {
       src: '/projects/kisto-coin/kisto-coin-cover.webp',
+      srcSet:
+        '/projects/kisto-coin/kisto-coin-cover-480.webp 480w, /projects/kisto-coin/kisto-coin-cover-800.webp 800w, /projects/kisto-coin/kisto-coin-cover-1200.webp 1200w, /projects/kisto-coin/kisto-coin-cover.webp 1584w',
       alt: 'Kisto Coin wallet dashboard presented as a neon blockchain console',
       position: 'top',
     },
@@ -276,6 +286,8 @@ export const projects = [
     link: 'https://github.com/rohitrtk/mini-link',
     coverImage: {
       src: '/projects/mini-link/mini-link-cover.webp',
+      srcSet:
+        '/projects/mini-link/mini-link-cover-480.webp 480w, /projects/mini-link/mini-link-cover-800.webp 800w, /projects/mini-link/mini-link-cover-1200.webp 1200w, /projects/mini-link/mini-link-cover.webp 1584w',
       alt: 'Mini Link URL shortener displayed on a bright product card with a looping green ribbon',
       position: 'top',
     },

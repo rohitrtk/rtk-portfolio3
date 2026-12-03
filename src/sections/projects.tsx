@@ -39,6 +39,10 @@ const Projects = () => {
                   <motion.img
                     style={{ scale }}
                     src={project.coverImage.src}
+                    srcSet={project.coverImage.srcSet}
+                    sizes="(min-width: 1200px) 513px, (min-width: 1024px) calc((100vw - 174px) / 2), (min-width: 768px) calc((100vw - 142px) / 2), (min-width: 640px) calc(100vw - 116px), calc(100vw - 100px)"
+                    width={1584}
+                    height={990}
                     alt={project.coverImage.alt}
                     loading="lazy"
                     decoding="async"
@@ -65,7 +69,7 @@ const Projects = () => {
                           href={project.liveLink}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`Open ${project.liveLink}`}
+                          aria-label={`Visit ${project.title} live site`}
                         >
                           <ExternalLink size={20} aria-hidden="true" />
                         </a>
@@ -92,7 +96,7 @@ const Projects = () => {
                             href={project.link}
                             target="_blank"
                             rel="noreferrer"
-                            aria-label={`Open ${project.title}`}
+                            aria-label={`View ${project.title} source on GitHub`}
                           >
                             <span
                               aria-hidden="true"
@@ -115,14 +119,14 @@ const Projects = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="button-accent mt-6 gap-2"
+                    className="button-accent mt-6 h-auto min-h-9 gap-2 whitespace-normal text-left"
                   >
                     <Link
                       to={`/projects/${project.slug}`}
                       state={{ fromProjects: true }}
                       onClick={() => saveRouteScrollPosition(locationKey)}
                     >
-                      Read more
+                      Learn more about {project.title}{' '}
                       <ArrowRight aria-hidden="true" />
                     </Link>
                   </Button>
