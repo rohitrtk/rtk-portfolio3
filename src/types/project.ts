@@ -4,6 +4,7 @@ export type Skill = IconKey;
 
 export type ProjectImage = {
   src: string;
+  srcSet?: string;
   alt: string;
   caption?: string;
   fit?: 'cover' | 'contain';

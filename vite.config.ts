@@ -13,6 +13,30 @@ export default defineConfig({
     },
     react(),
     tailwindcss(),
+    {
+      name: 'inline-entry-css',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler(html, { bundle }) {
+          // Ship the small entry stylesheet with the HTML to avoid a blocking
+          // request without a flash of unstyled content. Dev keeps Vite's HMR.
+          return html.replace(
+            /<link\b[^>]*rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/g,
+            (tag: string, fileName: string) => {
+              const asset = bundle?.[fileName];
+              if (asset?.type !== 'asset') return tag;
+
+              const css =
+                typeof asset.source === 'string'
+                  ? asset.source
+                  : new TextDecoder().decode(asset.source);
+              return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
+            },
+          );
+        },
+      },
+    },
   ],
   resolve: {
     alias: {
